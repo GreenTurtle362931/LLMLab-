@@ -56,6 +56,38 @@ M4/M5 的上述命令只验证代码；正式提交还需加 `--submission` 检�
 
 `python -m lab_tools.submit` 会先验收再打包。不要直接运行全仓库 pytest 作为阶段验收，原测试还包含课程未要求的速度门槛与平台相关测试。
 
+## 已提交的代码实现与修改
+
+本节只列出本仓库中已被 Git 跟踪并提交的文件；`var/`（运行结果、数据、checkpoint、提交包）
+已被 `.gitignore` 忽略，不在此列。
+
+### 修改的学生代码文件
+
+| 文件 | 阶段 | 完成内容 |
+|---|---|---|
+| `tokenizer_lab_code/naive.py` | M1 | A1–A4：加权 pair 计数、选 pair、非重叠合并、登记 merge |
+| `tokenizer_lab_code/tokenizer.py` | M1 | C1–C2：按 merge rank 编码、拼接 bytes 后解码 |
+| `transformer_lab_code/layers.py` | M2 | T1–T6 及 T1/T2/T3/T5 的初始化 TODO：Linear、Embedding、RMSNorm、SiLU、SwiGLU、softmax |
+| `transformer_lab_code/attention.py` | M2 | T7–T9：缩放点积注意力、RoPE、因果 mask |
+| `transformer_lab_code/model.py` | M2 | T10–T11：TransformerBlock 与 TransformerLM 前向 |
+| `training_lab_code/losses.py` | M3 | O1：数值稳定的交叉熵 |
+| `training_lab_code/optimizer.py` | M3 | O2–O5：AdamW、warmup+cosine、全局梯度裁剪 |
+| `training_lab_code/data.py` | M4 | S1：next-token 窗口采样 |
+| `training_lab_code/student.py` | M4 | S2–S3：训练一步与按 token 加权的验证损失 |
+| `generation_lab_code/sampling.py` | M4 | G1–G3：last_logits、温度概率、top-p 掩码 |
+
+### 新增的配置文件
+
+- `configs/m5_tied.json`：M5 权重共享候选配置（只把 `tie_embeddings` 设为 `true`）。
+- `configs/m4_pilot_cpu.json`：M4 的 CPU 短训练备用配置（示例，未用于最终 GPU 实验）。
+
+### 其他提交改动
+
+- `.gitignore`：忽略 `__pycache__/`、`.venv/`、`var/` 等。
+- `templates/m3_report.md`：仅文件末尾换行差异，模板内容未改。
+
+教师提供的测试、`tests/adapters.py`、`lab_tools/` 命令入口及其余脚手架文件未改动。
+
 ## 来源
 
 基于 Stanford CS336 的 [assignment1-basics](https://github.com/stanford-cs336/assignment1-basics)。原始许可证保留于 [LICENSE](LICENSE)。课程版增加中文引导、填空框架和分阶段验收，保留核心算法的学习任务。
