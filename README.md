@@ -64,6 +64,7 @@ M4/M5 的上述命令只验证代码；正式提交还需加 `--submission` 检�
 |---|---|---|
 | `tokenizer_lab_code/naive.py` | M1 | A1–A4：加权 pair 计数、选 pair、非重叠合并、登记 merge |
 | `tokenizer_lab_code/tokenizer.py` | M1 | C1–C2：按 merge rank 编码、拼接 bytes 后解码 |
+| `tokenizer_lab_code/incremental.py` | M1 | B1–B3：B 版增量 BPE |
 | `transformer_lab_code/layers.py` | M2 | T1–T6 及 T1/T2/T3/T5 的初始化 TODO：Linear、Embedding、RMSNorm、SiLU、SwiGLU、softmax |
 | `transformer_lab_code/attention.py` | M2 | T7–T9：缩放点积注意力、RoPE、因果 mask |
 | `transformer_lab_code/model.py` | M2 | T10–T11：TransformerBlock 与 TransformerLM 前向 |
