@@ -60,10 +60,18 @@ class Tokenizer:
         不修改词表或 merges；空 bytes 返回空列表。
         """
         from .naive import merge_sequence
-        result=tuple(bytes([b]) for b in raw)
-        for pair in self.merge_ranks :
-            result=merge_sequence(result,pair)
-        return [self.byte_to_id[tok] for tok in result]
+        tokens=[raw[i:i+1] for i in range(len(raw))]
+        while True:
+            best_pair=best_rank=None
+            for i in range(len(tokens) - 1):
+                pair=(tokens[i],tokens[i+1])
+                rank=self.merge_ranks.get(pair)
+                if rank is not None and (best_rank is None or rank<best_rank):
+                    best_rank,best_pair=rank,pair
+            if best_pair is None:
+                break
+            tokens=merge_sequence(tokens,best_pair)
+        return [self.byte_to_id[t] for t in tokens]
         
     def encode(self, text: str) -> list[int]:
         if not isinstance(text, str):
