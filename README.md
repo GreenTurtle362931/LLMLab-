@@ -58,9 +58,6 @@ M4/M5 的上述命令只验证代码；正式提交还需加 `--submission` 检�
 
 ## 已提交的代码实现与修改
 
-本节只列出本仓库中已被 Git 跟踪并提交的文件；`var/`（运行结果、数据、checkpoint、提交包）
-已被 `.gitignore` 忽略，不在此列。
-
 ### 修改的学生代码文件
 
 | 文件 | 阶段 | 完成内容 |
@@ -80,13 +77,6 @@ M4/M5 的上述命令只验证代码；正式提交还需加 `--submission` 检�
 
 - `configs/m5_tied.json`：M5 权重共享候选配置（只把 `tie_embeddings` 设为 `true`）。
 - `configs/m4_pilot_cpu.json`：M4 的 CPU 短训练备用配置（示例，未用于最终 GPU 实验）。
-
-### 其他提交改动
-
-- `.gitignore`：忽略 `__pycache__/`、`.venv/`、`var/` 等。
-- `templates/m3_report.md`：仅文件末尾换行差异，模板内容未改。
-
-教师提供的测试、`tests/adapters.py`、`lab_tools/` 命令入口及其余脚手架文件未改动。
 
 ## 来源
 
